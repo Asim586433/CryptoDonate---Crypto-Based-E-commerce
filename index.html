@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoDonate | Crypto-Based E-commerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --accent: #ff006e;
+            --success: #06d6a0;
+            --warning: #ffbe0b;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--success);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .wallet-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .wallet-balance {
+            font-weight: 600;
+        }
+
+        .wallet-address {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .connect-wallet {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .connect-wallet:hover {
+            background: #2a75ff;
+        }
+
+        .donation-badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 250px;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Products Section */
+        .section-title {
+            font-size: 2rem;
+            margin: 3rem 0 1.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            width: 100%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gray);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .product-price small {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: normal;
+        }
+
+        .buy-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .buy-button:hover {
+            background: #2a75ff;
+        }
+
+        /* Seller Tokens Section */
+        .tokens-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #0f3460 100%);
+            color: white;
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-radius: 15px;
+        }
+
+        .tokens-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .tokens-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .tokens-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tokens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .token-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .token-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .token-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .token-price {
+            background: var(--success);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .token-benefits {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .token-benefits li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .token-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .token-buy, .token-details {
+            padding: 8px 16px;
+            border-radius: 5px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .token-buy {
+            background: var(--primary);
+            color: white;
+        }
+
+        .token-details {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* NFT Coupons Section */
+        .coupons-section {
+            padding: 3rem 0;
+        }
+
+        .coupons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .coupon-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .coupon-card.nft {
+            border-color: var(--warning);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coupon-card.nft::before {
+            content: "NFT";
+            position: absolute;
+            top: 10px;
+            right: -25px;
+            background: var(--warning);
+            color: var(--dark);
+            padding: 5px 30px;
+            font-weight: 700;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+        }
+
+        .coupon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .coupon-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .coupon-details {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .coupon-claim {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 10px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .coupon-claim:hover {
+            background: #05c28f;
+        }
+
+        .coupon-claim.claimed {
+            background: var(--gray);
+            cursor: not-allowed;
+        }
+
+        /* Payment Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .payment-details {
+            flex: 1;
+        }
+
+        .payment-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .payment-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .donation-notice {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .donation-notice i {
+            color: var(--warning);
+            font-size: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .confirm-payment, .cancel-payment {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .confirm-payment {
+            background: var(--success);
+            color: white;
+        }
+
+        .cancel-payment {
+            background: #f8f9fa;
+            color: var(--gray);
+            border: 1px solid #ddd;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .user-section {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .badge.crypto {
+            background: #e6f7ff;
+            color: var(--primary);
+        }
+
+        .badge.nft {
+            background: #fff8e1;
+            color: #b78103;
+        }
+
+        .badge.new {
+            background: #e6ffed;
+            color: var(--success);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-donate"></i>
+                Crypto<span>Donate</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#"><i class="fas fa-shopping-bag"></i> Marketplace</a></li>
+                <li><a href="#"><i class="fas fa-coins"></i> Seller Tokens</a></li>
+                <li><a href="#"><i class="fas fa-gift"></i> NFT Coupons</a></li>
+                <li><a href="#"><i class="fas fa-user-tie"></i> Seller Dashboard</a></li>
+            </ul>
+            
+            <div class="user-section">
+                <div class="wallet-info">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                        <div class="wallet-balance">2.45 ETH</div>
+                        <div class="wallet-address">0x1a2b...3c4d</div>
+                    </div>
+                </div>
+                <button class="connect-wallet" id="connectWallet">
+                    <i class="fas fa-plug"></i> Connect Wallet
+                </button>
+                <div class="donation-badge">
+                    <i class="fas fa-heart"></i> 5% Donation on Every Purchase
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Shop with Crypto, Give with Every Purchase</h1>
+            <p>CryptoDonate is a revolutionary e-commerce platform where every transaction automatically donates 5% to charitable causes. Purchase physical goods with cryptocurrency or credit cards, enjoy exclusive seller tokens, and unlock NFT-based benefits.</p>
+            
+            <div class="hero-features">
+                <div class="feature">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Auto-Donations</h3>
+                    <p>5% of every purchase is donated automatically to selected charities.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-coins"></i>
+                    <h3>Crypto & Card Payments</h3>
+                    <p>Pay with any cryptocurrency or credit card. We handle conversions automatically.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-gem"></i>
+                    <h3>Seller Tokens</h3>
+                    <p>Sellers create their own tokens for product funding and community rewards.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>NFT Coupons</h3>
+                    <p>Exclusive NFT-based coupons and discounts for token holders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Seller Tokens Section -->
+    <section class="tokens-section">
+        <div class="container tokens-container">
+            <div class="tokens-header">
+                <h2>Exclusive Seller Tokens</h2>
+                <p>Invest in seller tokens to support product development and unlock exclusive benefits</p>
+            </div>
+            
+            <div class="tokens-grid" id="tokensGrid">
+                <!-- Token cards will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- NFT Coupons Section -->
+    <div class="container">
+        <h2 class="section-title">NFT Coupons & Benefits</h2>
+        <p class="text-center mb-2">Exclusive discounts and benefits for token holders</p>
+        
+        <div class="coupons-container" id="couponsGrid">
+            <!-- NFT Coupon cards will be loaded here via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Purchase</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 id="productModalTitle">Wireless Bluetooth Headphones</h4>
+                <p>Total Amount: <strong id="productModalPrice">0.05 ETH</strong></p>
+                
+                <div class="donation-notice">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <strong>Donation Included:</strong> 5% of your purchase (0.0025 ETH) will be automatically donated to charity.
+                    </div>
+                </div>
+                
+                <h4 class="mt-2">Select Payment Method</h4>
+                <div class="payment-options">
+                    <div class="payment-option" data-payment="crypto">
+                        <div class="payment-icon">
+                            <i class="fab fa-ethereum"></i>
+                        </div>
+                        <div class="payment-details">
+                            <div class="payment-title">Pay with Cryptocurrency</div>
+                            <div class="payment-desc">ETH, BTC, USDC, or any ERC-20 token. Non-stablecoins auto-converted via DEX.</div>
+                        </div>
+                        <i class="fas fa-check-circle hidden"></i>
+                    </div>
+                    
+                    <div class="payment-option" data-payment="card">
+                        <div class="payment-icon">
+                            <i class="far fa-credit-card"></i>
+                        </div>
+                        <div class="payment-details">
+                            <div class="payment-title">Pay with Credit Card</div>
+                            <div class="payment-desc">Automatically converted to stablecoins via secure onramp service.</div>
+                        </div>
+                        <i class="fas fa-check-circle hidden"></i>
+                    </div>
+                    
+                    <div class="payment-option" data-payment="token">
+                        <div class="payment-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="payment-details">
+                            <div class="payment-title">Pay with Seller Token</div>
+                            <div class="payment-desc">Use your seller tokens for payment (if accepted by seller).</div>
+                        </div>
+                        <i class="fas fa-check-circle hidden"></i>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="cancel-payment" id="cancelPayment">Cancel</button>
+                    <button class="confirm-payment" id="confirmPayment">Confirm Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>CryptoDonate</h4>
+                    <p>Revolutionizing e-commerce with blockchain technology and automatic charitable donations.</p>
+                    <div class="mt-1">
+                        <i class="fab fa-ethereum"></i>
+                        <i class="fab fa-bitcoin"></i>
+                        <i class="fas fa-gem"></i>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Platform Features</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Crypto Payments</a></li>
+                        <li><a href="#">Seller Tokens</a></li>
+                        <li><a href="#">NFT Coupons</a></li>
+                        <li><a href="#">Auto-Donations</a></li>
+                        <li><a href="#">Token Holder Benefits</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>For Sellers</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Create Your Store</a></li>
+                        <li><a href="#">Issue Seller Tokens</a></li>
+                        <li><a href="#">NFT Coupon System</a></li>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Seller Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Technology</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Smart Contracts</a></li>
+                        <li><a href="#">DEX Integration</a></li>
+                        <li><a href="#">Onramp Services</a></li>
+                        <li><a href="#">NestJS Backend</a></li>
+                        <li><a href="#">Blockchain Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 CryptoDonate Marketplace. All rights reserved. | Built with Ethereum & NestJS
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for products, tokens, and coupons
+        const products = [
+            { id: 1, name: "Wireless Bluetooth Headphones", description: "Premium noise-cancelling headphones with 30hr battery life.", price: "0.05", priceFiat: "$149.99", image: "🎧", tags: ["crypto", "new"] },
+            { id: 2, name: "Smart Fitness Watch", description: "Track heart rate, sleep, and workouts with GPS.", price: "0.08", priceFiat: "$239.99", image: "⌚", tags: ["crypto"] },
+            { id: 3, name: "Mechanical Keyboard", description: "RGB mechanical keyboard with customizable switches.", price: "0.025", priceFiat: "$79.99", image: "⌨️", tags: ["crypto", "nft"] },
+            { id: 4, name: "Portable Solar Charger", description: "100W solar charger for phones and laptops.", price: "0.12", priceFiat: "$359.99", image: "🔋", tags: ["crypto", "new"] },
+            { id: 5, name: "4K Action Camera", description: "Waterproof action camera with 4K 60fps video.", price: "0.065", priceFiat: "$199.99", image: "📷", tags: ["crypto"] },
+            { id: 6, name: "Ergonomic Office Chair", description: "Adjustable ergonomic chair with lumbar support.", price: "0.15", priceFiat: "$449.99", image: "💺", tags: ["crypto", "nft"] }
+        ];
+
+        const sellerTokens = [
+            { id: 1, name: "TechGuru Token", price: "0.01 ETH", seller: "TechGuru Store", benefits: ["Early access to new products", "15% discount on all items", "Priority customer support", "Exclusive NFT coupons"], holderCount: "1,245" },
+            { id: 2, name: "EcoGear Token", price: "0.008 ETH", seller: "EcoGear Sustainable", benefits: ["VIP eco-product launches", "20% recurring discount", "Free shipping on all orders", "Voting on new products"], holderCount: "892" },
+            { id: 3, name: "GameVerse Token", price: "0.015 ETH", seller: "GameVerse Gaming", benefits: ["Beta access to gaming gear", "Monthly NFT airdrops", "Exclusive game bundles", "Community voting rights"], holderCount: "2,103" }
+        ];
+
+        const nftCoupons = [
+            { id: 1, title: "20% Off All Electronics", value: "20% OFF", type: "nft", description: "NFT coupon for token holders. Valid on all electronics.", expires: "12/31/2023", claimed: false },
+            { id: 2, title: "Free Shipping Coupon", value: "FREE SHIP", type: "nft", description: "NFT coupon for free worldwide shipping.", expires: "06/30/2024", claimed: true },
+            { id: 3, title: "Buy 1 Get 1 Free", value: "B1G1 FREE", type: "standard", description: "Limited time offer on selected items.", expires: "10/15/2023", claimed: false },
+            { id: 4, title: "50% Off New Launch", value: "50% OFF", type: "nft", description: "Exclusive NFT coupon for new product launch.", expires: "11/30/2023", claimed: false }
+        ];
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const tokensGrid = document.getElementById('tokensGrid');
+        const couponsGrid = document.getElementById('couponsGrid');
+        const paymentModal = document.getElementById('paymentModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelPayment = document.getElementById('cancelPayment');
+        const connectWalletBtn = document.getElementById('connectWallet');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const confirmPaymentBtn = document.getElementById('confirmPayment');
+        
+        // Current product selected for purchase
+        let currentProduct = null;
+        let selectedPaymentMethod = null;
+
+        // Initialize the page with data
+        function initPage() {
+            renderProducts();
+            renderTokens();
+            renderCoupons();
+            setupEventListeners();
+        }
+
+        // Render products to the grid
+        function renderProducts() {
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const tagsHtml = product.tags.map(tag => 
+                    `<span class="badge ${tag}">${tag.toUpperCase()}</span>`
+                ).join('');
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        ${product.image}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        ${tagsHtml}
+                        <div class="product-footer">
+                            <div class="product-price">${product.price} ETH <small>(${product.priceFiat})</small></div>
+                            <button class="buy-button" data-id="${product.id}">Buy Now</button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Render seller tokens to the grid
+        function renderTokens() {
+            tokensGrid.innerHTML = '';
+            
+            sellerTokens.forEach(token => {
+                const benefitsHtml = token.benefits.map(benefit => 
+                    `<li><i class="fas fa-check-circle" style="color: var(--success);"></i> ${benefit}</li>`
+                ).join('');
+                
+                const tokenCard = document.createElement('div');
+                tokenCard.className = 'token-card';
+                tokenCard.innerHTML = `
+                    <div class="token-header">
+                        <div class="token-name">${token.name}</div>
+                        <div class="token-price">${token.price}</div>
+                    </div>
+                    <div class="token-details">
+                        <p>By: ${token.seller}</p>
+                        <p><i class="fas fa-users"></i> ${token.holderCount} holders</p>
+                    </div>
+                    <ul class="token-benefits">
+                        ${benefitsHtml}
+                    </ul>
+                    <div class="token-actions">
+                        <button class="token-buy" data-id="${token.id}">Buy Tokens</button>
+                        <button class="token-details" data-id="${token.id}">View Details</button>
+                    </div>
+                `;
+                
+                tokensGrid.appendChild(tokenCard);
+            });
+        }
+
+        // Render NFT coupons to the grid
+        function renderCoupons() {
+            couponsGrid.innerHTML = '';
+            
+            nftCoupons.forEach(coupon => {
+                const couponCard = document.createElement('div');
+                couponCard.className = `coupon-card ${coupon.type}`;
+                couponCard.innerHTML = `
+                    <div class="coupon-header">
+                        <div class="coupon-value">${coupon.value}</div>
+                        <div class="coupon-type">
+                            ${coupon.type === 'nft' ? '<span class="badge nft">NFT</span>' : ''}
+                        </div>
+                    </div>
+                    <h4>${coupon.title}</h4>
+                    <p class="coupon-details">${coupon.description}</p>
+                    <p class="coupon-details"><small>Expires: ${coupon.expires}</small></p>
+                    <button class="coupon-claim ${coupon.claimed ? 'claimed' : ''}" data-id="${coupon.id}" ${coupon.claimed ? 'disabled' : ''}>
+                        ${coupon.claimed ? 'Already Claimed' : 'Claim Coupon'}
+                    </button>
+                `;
+                
+                couponsGrid.appendChild(couponCard);
+            });
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Product buy buttons
+            document.querySelectorAll('.buy-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    currentProduct = products.find(p => p.id === productId);
+                    openPaymentModal(currentProduct);
+                });
+            });
+            
+            // Token buy buttons
+            document.querySelectorAll('.token-buy').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tokenId = parseInt(this.getAttribute('data-id'));
+                    const token = sellerTokens.find(t => t.id === tokenId);
+                    alert(`In a full implementation, you would be redirected to purchase ${token.name} tokens. This would involve smart contract interaction.`);
+                });
+            });
+            
+            // Token details buttons
+            document.querySelectorAll('.token-details').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tokenId = parseInt(this.getAttribute('data-id'));
+                    const token = sellerTokens.find(t => t.id === tokenId);
+                    alert(`Token Details:\n\n${token.name}\nPrice: ${token.price}\nSeller: ${token.seller}\nHolders: ${token.holderCount}\n\nBenefits:\n${token.benefits.join('\n')}`);
+                });
+            });
+            
+            // Coupon claim buttons
+            document.querySelectorAll('.coupon-claim').forEach(button => {
+                button.addEventListener('click', function() {
+                    const couponId = parseInt(this.getAttribute('data-id'));
+                    const coupon = nftCoupons.find(c => c.id === couponId);
+                    
+                    if (!coupon.claimed) {
+                        coupon.claimed = true;
+                        this.textContent = 'Already Claimed';
+                        this.classList.add('claimed');
+                        this.disabled = true;
+                        
+                        if (coupon.type === 'nft') {
+                            alert(`NFT Coupon Claimed!\n\n${coupon.title}\n\nThis NFT coupon has been minted to your wallet and can be used at checkout.`);
+                        } else {
+                            alert(`Coupon Claimed!\n\n${coupon.title}\n\nYour coupon code: ${coupon.value}-${Math.floor(Math.random() * 10000)}`);
+                        }
+                    }
+                });
+            });
+            
+            // Connect wallet button
+            connectWalletBtn.addEventListener('click', function() {
+                // Simulate wallet connection
+                this.innerHTML = '<i class="fas fa-check"></i> Wallet Connected';
+                this.style.background = 'var(--success)';
+                this.disabled = true;
+                
+                // Update wallet display with simulated data
+                document.querySelector('.wallet-balance').textContent = '3.18 ETH';
+                document.querySelector('.wallet-address').textContent = '0x3f5c...7a2b';
+                
+                alert('Wallet connected successfully! In a real implementation, this would connect to MetaMask or another Web3 wallet.');
+            });
+            
+            // Payment modal
+            closeModal.addEventListener('click', closePaymentModal);
+            cancelPayment.addEventListener('click', closePaymentModal);
+            
+            // Payment option selection
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selection from all options
+                    paymentOptions.forEach(opt => {
+                        opt.classList.remove('selected');
+                        opt.querySelector('.fa-check-circle').classList.add('hidden');
+                    });
+                    
+                    // Add selection to clicked option
+                    this.classList.add('selected');
+                    this.querySelector('.fa-check-circle').classList.remove('hidden');
+                    selectedPaymentMethod = this.getAttribute('data-payment');
+                });
+            });
+            
+            // Confirm payment
+            confirmPaymentBtn.addEventListener('click', function() {
+                if (!selectedPaymentMethod) {
+                    alert('Please select a payment method.');
+                    return;
+                }
+                
+                const donationAmount = (parseFloat(currentProduct.price) * 0.05).toFixed(4);
+                
+                let paymentMessage = `Payment Processing...\n\n`;
+                paymentMessage += `Product: ${currentProduct.name}\n`;
+                paymentMessage += `Amount: ${currentProduct.price} ETH\n`;
+                paymentMessage += `Donation: ${donationAmount} ETH (5%)\n`;
+                paymentMessage += `Payment Method: ${selectedPaymentMethod.toUpperCase()}\n\n`;
+                
+                if (selectedPaymentMethod === 'crypto') {
+                    paymentMessage += `In a full implementation:\n`;
+                    paymentMessage += `1. Smart contract would process the payment\n`;
+                    paymentMessage += `2. 5% would be automatically sent to donation wallet\n`;
+                    paymentMessage += `3. Non-stablecoins would be auto-converted via DEX API\n`;
+                    paymentMessage += `4. Order would be confirmed on-chain`;
+                } else if (selectedPaymentMethod === 'card') {
+                    paymentMessage += `In a full implementation:\n`;
+                    paymentMessage += `1. Credit card payment processed via secure onramp\n`;
+                    paymentMessage += `2. Funds converted to stablecoins (USDC/USDT)\n`;
+                    paymentMessage += `3. 5% automatically sent to donation wallet\n`;
+                    paymentMessage += `4. Order confirmed on blockchain`;
+                } else if (selectedPaymentMethod === 'token') {
+                    paymentMessage += `In a full implementation:\n`;
+                    paymentMessage += `1. Seller token payment processed via smart contract\n`;
+                    paymentMessage += `2. Token value calculated via internal exchange rate\n`;
+                    paymentMessage += `3. 5% automatically sent to donation wallet\n`;
+                    paymentMessage += `4. Order confirmed and token holder benefits applied`;
+                }
+                
+                alert(paymentMessage);
+                closePaymentModal();
+                
+                // Reset selection
+                selectedPaymentMethod = null;
+                paymentOptions.forEach(opt => {
+                    opt.classList.remove('selected');
+                    opt.querySelector('.fa-check-circle').classList.add('hidden');
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === paymentModal) {
+                    closePaymentModal();
+                }
+            });
+        }
+
+        // Open payment modal with product details
+        function openPaymentModal(product) {
+            document.getElementById('productModalTitle').textContent = product.name;
+            document.getElementById('productModalPrice').textContent = `${product.price} ETH`;
+            paymentModal.style.display = 'flex';
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            paymentModal.style.display = 'none';
+            currentProduct = null;
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
